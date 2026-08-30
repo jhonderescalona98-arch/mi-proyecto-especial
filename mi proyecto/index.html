@@ -775,7 +775,8 @@
         <form action="https://formspree.io" method="POST">
             <div class="form-group">
                 <label for="service">¿Qué servicio te interesa más?</label>
-                <select id="service" required>
+                <select id="service" name="servicio" required>
+
                     <option value="">Selecciona una opción</option>
                     <option value="Ingeniería Eléctrica">Ingeniería Eléctrica</option>
                     <option value="Marketing Digital">Marketing Digital</option>
@@ -787,11 +788,14 @@
             </div>
             <div class="form-group">
                 <label for="goal">¿Cuál es tu principal objetivo?</label>
-                <input type="text" id="goal" placeholder="Ej: Mejorar mi presencia digital, optimizar mi consumo eléctrico..." required>
+                <input type="text" id="goal" name="objetivo" placeholder="Ej: Mejorar mi presencia digital, optimizar mi consumo eléctrico..." required>
+
             </div>
             <div class="form-group">
                 <label for="contact">¿Cómo prefieres que te contactemos?</label>
-                <select id="contact" required>
+                <select id="contact" name="metodo_contacto" required>
+                
+
                     <option value="">Selecciona una opción</option>
                     <option value="WhatsApp">WhatsApp</option>
                     <option value="Email">Email</option>
@@ -835,28 +839,7 @@
     }, { threshold: 0.2 });
     fadeElements.forEach(el => observer.observe(el));
 
-    // ===== ENCUESTA - FUNCIONAL =====
-    document.getElementById('surveyForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-
-        const service = document.getElementById('service').value;
-        const goal = document.getElementById('goal').value;
-        const contact = document.getElementById('contact').value;
-
-        if (!service || !goal || !contact) {
-            alert('⚠️ Por favor, completa todos los campos.');
-            return;
-        }
-
-        // Mensaje para WhatsApp
-        const message = 'Hola%20vengo%20de%20ElectroSync%0A%0A' +
-            '📌%20Servicio%20de%20interes:%20' + encodeURIComponent(service) + '%0A' +
-            '🎯%20Objetivo:%20' + encodeURIComponent(goal) + '%0A' +
-            '📞%20Contacto%20preferido:%20' + encodeURIComponent(contact) + '%0A%0A' +
-            'Espero%20su%20asesoria.%20¡Gracias!';
-
-        window.location.href = 'https://wa.me/584127458398?text=' + message;
-    });
+   
 
     // ===== WHATSAPP FLOTANTE - FUNCIONAL =====
     // Ya está en el href del enlace
