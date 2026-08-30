@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="rgUA-3-KT4G6BMGA16_0-JHRE4GDNLn-rRAzTjen8Dc" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroSync - Soluciones Digitales e Ingeniería Eléctrica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== TODO EL CSS PERMANECE IGUAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #1A1A1A;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===== WHATSAPP FLOTANTE ===== */
+        .wa-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 9999;
+            background: #25D366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        .wa-float:hover {
+            transform: scale(1.12);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.6);
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 16px 40px;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i {
+            color: #FFD700;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+        .logo span {
+            color: #00D4FF;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            font-weight: 600;
+        }
+        .nav-links a {
+            color: #ccc;
+            font-size: 15px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00D4FF;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover {
+            color: #00D4FF;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: #00D4FF;
+            color: #1A1A1A !important;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+        .nav-cta:hover {
+            background: #FFD700;
+            transform: scale(1.05);
+        }
+
+        /* ===== HERO CON IMAGEN DE FONDO OSCURA ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 40px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                linear-gradient(135deg, rgba(10, 10, 10, 0.88), rgba(0, 10, 20, 0.94)),
+                url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            background-blend-mode: overlay;
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.05), transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(255, 215, 0, 0.03), transparent 40%),
+                linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0%, transparent 50%);
+        }
+
+        .circuit-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: 0.2;
+        }
+        .circuit-bg .line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00D4FF, transparent);
+            animation: moveLine 8s infinite linear;
+        }
+        .circuit-bg .line:nth-child(1) {
+            top: 15%;
+            left: -10%;
+            width: 30%;
+            animation-duration: 6s;
+        }
+        .circuit-bg .line:nth-child(2) {
+            top: 50%;
+            right: -10%;
+            width: 25%;
+            animation-duration: 9s;
+            animation-delay: 2s;
+        }
+        .circuit-bg .line:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            width: 20%;
+            animation-duration: 7s;
+            animation-delay: 4s;
+        }
+        .circuit-bg .line:nth-child(4) {
+            top: 70%;
+            left: -5%;
+            width: 18%;
+            animation-duration: 10s;
+            animation-delay: 1s;
+        }
+        @keyframes moveLine {
+            0% {
+                transform: translateX(0) scaleX(0.2);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(120%) scaleX(0.8);
+                opacity: 0;
+            }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+        .hero h1 {
+            font-size: 60px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero h1 .blue {
+            color: #00D4FF;
+            text-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+        }
+        .hero h1 .gold {
+            color: #FFD700;
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+        }
+        .hero p {
+            font-size: 20px;
+            color: #e0e0e0;
+            max-width: 520px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+            font-weight: 700;
+        }
+        .hero-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #00D4FF, #0088cc);
+            color: #1A1A1A;
+            font-weight: 700;
+            padding: 16px 44px;
+            border-radius: 50px;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.25);
+            border: none;
+            cursor: pointer;
+        }
+        .hero-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 40px rgba(0, 212, 255, 0.4);
+            background: linear-gradient(135deg, #FFD700, #f0a500);
+        }
+        .hero-logo {
+            position: absolute;
+            right: 40px;
+            bottom: 40px;
+            z-index: 1;
+            font-size: 120px;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+        .hero-logo i {
+            color: #00D4FF;
+            text-shadow: 0 0 60px rgba(0, 212, 255, 0.1);
+        }
+        .hero-logo .gold {
+            color: #FFD700;
+        }
+
+        /* ===== SECCIÓN SERVICIOS ===== */
+        .services {
+            padding: 80px 40px;
+            background: #1A1A1A;
+            border-top: 1px solid rgba(0, 212, 255, 0.05);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.05);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        .section-title span {
+            color: #00D4FF;
+        }
+        .section-sub {
+            text-align: center;
+            color: #888;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .service-card {
+            background: linear-gradient(145deg, #222, #1A1A1A);
+            padding: 35px 28px;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 212, 255, 0.06);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #00D4FF, #FFD700);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 212, 255, 0.15);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        .service-card .icon {
+            font-size: 44px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .service-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        .service-card p {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .service-card .badge {
+            display: inline-block;
+            margin-top: 14px;
+            color: #00D4FF;
+            font-weight: 600;
+            font-size: 13px;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            padding: 6px 18px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        .service-card:hover .badge {
+            background: rgba(0, 212, 255, 0.08);
+            border-color: #00D4FF;
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #0a1628, #1a0a2e, #1A1A1A);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.04), transparent 60%);
+        }
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .cta-content h2 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #00D4FF, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .cta-content p {
+            color: #aaa;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .cta-primary {
+            background: linear-gradient(135deg, #00D4FF, #0088cc);
+            color: #1A1A1A;
+            font-weight: 700;
+            padding: 16px 44px;
+            border-radius: 50px;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.2);
+        }
+        .cta-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 40px rgba(0, 212, 255, 0.35);
+            background: linear-gradient(135deg, #FFD700, #f0a500);
+        }
+        .cta-secondary {
+            background: transparent;
+            color: #fff;
+            font-weight: 700;
+            padding: 16px 44px;
+            border-radius: 50px;
+            font-size: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .cta-secondary:hover {
+            border-color: #00D4FF;
+            color: #00D4FF;
+            transform: translateY(-4px);
+        }
+
+        /* ===== ENCUESTA ===== */
+        .survey-section {
+            padding: 70px 40px;
+            background: #1A1A1A;
+        }
+        .survey-box {
+            max-width: 650px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #222, #181818);
+            padding: 45px 40px;
+            border-radius: 28px;
+            border: 1px solid rgba(0, 212, 255, 0.06);
+        }
+        .survey-box h3 {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        .survey-box h3 span {
+            color: #00D4FF;
+        }
+        .survey-box .sub {
+            text-align: center;
+            color: #888;
+            margin-bottom: 28px;
+            font-size: 15px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 5px;
+        }
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: #111;
+            color: #fff;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border 0.3s;
+        }
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #00D4FF;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.04);
+        }
+        .form-group select option {
+            background: #1A1A1A;
+        }
+        .survey-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #00D4FF, #0088cc);
+            color: #1A1A1A;
+            font-weight: 700;
+            font-size: 17px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.15);
+        }
+        .survey-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 35px rgba(0, 212, 255, 0.3);
+            background: linear-gradient(135deg, #FFD700, #f0a500);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 40px 40px 25px;
+            background: #111;
+            border-top: 1px solid rgba(0, 212, 255, 0.04);
+            text-align: center;
+        }
+        .footer .logo-footer {
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+        .footer .logo-footer i {
+            color: #FFD700;
+        }
+        .footer .logo-footer span {
+            color: #00D4FF;
+        }
+        .footer .social {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 16px 0 20px;
+        }
+        .footer .social a {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #666;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .footer .social a:hover {
+            background: rgba(0, 212, 255, 0.1);
+            color: #00D4FF;
+            border-color: rgba(0, 212, 255, 0.15);
+            transform: translateY(-3px);
+        }
+        .footer .copy {
+            color: #444;
+            font-size: 13px;
+        }
+        .footer .copy span {
+            color: #00D4FF;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+            .hero-logo {
+                font-size: 80px;
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 14px 20px;
+            }
+            .nav-links {
+                gap: 16px;
+            }
+            .nav-links a {
+                font-size: 13px;
+            }
+            .hero {
+                padding: 90px 20px 40px;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .hero p {
+                font-size: 17px;
+                margin: 0 auto 25px;
+            }
+            .hero-logo {
+                display: none;
+            }
+            .services {
+                padding: 60px 20px;
+            }
+            .section-title {
+                font-size: 32px;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta-section {
+                padding: 60px 20px;
+            }
+            .cta-content h2 {
+                font-size: 34px;
+            }
+            .survey-section {
+                padding: 50px 20px;
+            }
+            .survey-box {
+                padding: 30px 20px;
+            }
+            .footer {
+                padding: 30px 20px 20px;
+            }
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .wa-float {
+                width: 52px;
+                height: 52px;
+                font-size: 28px;
+                bottom: 18px;
+                right: 18px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            .hero-btn {
+                padding: 14px 28px;
+                font-size: 16px;
+            }
+            .nav-links a {
+                font-size: 11px;
+            }
+            .nav-cta {
+                padding: 6px 16px;
+                font-size: 11px;
+            }
+        }
+
+        /* ===== ANIMACIONES ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== WHATSAPP FLOTANTE ===== -->
+    <a href="https://wa.me/584127458398?text=Hola%20vengo%20de%20ElectroSync%20y%20quiero%20informacion"
+    class="wa-float" target="_blank" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+    <div class="logo">
+        <i class="fas fa-bolt"></i>
+        Electro<span>Sync</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#services">Servicios</a></li>
+        <li><a href="#cta">Contacto</a></li>
+        <li><a href="#survey" class="nav-cta">Diagnóstico Gratis</a></li>
+    </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="circuit-bg">
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+    </div>
+    <div class="hero-content">
+        <h1>
+            <span class="blue">Donde</span> la<br>
+            <span class="blue">electricidad</span> y la<br>
+            <span class="gold">IA</span> se <span class="blue">sincronizan</span>
+        </h1>
+        <p><strong>Soluciones integrales en ingeniería eléctrica, automatización digital, contenido multimedia y marketing inteligente con IA.</strong></p>
+        <a href="#services" class="hero-btn">Descubre cómo potenciamos tu negocio</a>
+    </div>
+    <div class="hero-logo">
+        <i class="fas fa-bolt"></i>
+        <i class="fas fa-bolt gold" style="margin-left: -40px;"></i>
+    </div>
+</section>
+
+<!-- ===== SERVICIOS ===== -->
+<section class="services" id="services">
+    <h2 class="section-title">Nuestros <span>Servicios</span></h2>
+    <p class="section-sub">Soluciones integrales que conectan la ingeniería con el mundo digital</p>
+    <div class="services-grid">
+        <div class="service-card fade-in">
+            <span class="icon">⚡</span>
+            <h3>Ingeniería Eléctrica</h3>
+            <p>Cálculos de circuitos, análisis de carga, simulación de fallos, eficiencia energética y asesoría en normativas.</p>
+            <span class="badge">Precisión técnica</span>
+        </div>
+        <div class="service-card fade-in">
+            <span class="icon">📱</span>
+            <h3>Marketing & Automatización</h3>
+            <p>Automatización de redes, gestión de comunidades, organización de WhatsApp con Notion, SEO y campañas.</p>
+            <span class="badge">Resultados medibles</span>
+        </div>
+        <div class="service-card fade-in">
+            <span class="icon">📄</span>
+            <h3>Contenido Premium</h3>
+            <p>Redacción técnica, transcripción, traducción, eBooks interactivos, diapositivas profesionales y guiones.</p>
+            <span class="badge">Calidad editorial</span>
+        </div>
+        <div class="service-card fade-in">
+            <span class="icon">🌐</span>
+            <h3>Desarrollo Web</h3>
+            <p>Páginas responsivas, landing de alto impacto, tiendas en línea, correos personalizados y UX/UI intuitivo.</p>
+            <span class="badge">Tecnología avanzada</span>
+        </div>
+        <div class="service-card fade-in">
+            <span class="icon">🤖</span>
+            <h3>Soluciones con IA</h3>
+            <p>Asistentes virtuales, generación de contenido, análisis predictivo, automatización de procesos y prompts profesionales.</p>
+            <span class="badge">Innovación constante</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section" id="cta">
+    <div class="cta-content">
+        <h2>¿Listo para sincronizar tu potencial?</h2>
+        <p>Hablemos sin compromiso. Cuéntanos tu proyecto y te daremos una solución a la medida.</p>
+        <div class="cta-buttons">
+            <a href="#survey" class="cta-primary">Quiero mi diagnóstico gratuito</a>
+            <a href="#services" class="cta-secondary">Ver servicios</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ENCUESTA ===== -->
+<section class="survey-section" id="survey">
+    <div class="survey-box">
+        <h3>📋 Cuéntanos en <span>1 minuto</span> qué necesitas</h3>
+        <p class="sub">Completa este breve formulario y te asesoraremos sin costo</p>
+        <form id="surveyForm">
+            <div class="form-group">
+                <label for="service">¿Qué servicio te interesa más?</label>
+                <select id="service" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Ingeniería Eléctrica">Ingeniería Eléctrica</option>
+                    <option value="Marketing Digital">Marketing Digital</option>
+                    <option value="Contenido">Contenido</option>
+                    <option value="Desarrollo Web">Desarrollo Web</option>
+                    <option value="IA">Soluciones con IA</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="goal">¿Cuál es tu principal objetivo?</label>
+                <input type="text" id="goal" placeholder="Ej: Mejorar mi presencia digital, optimizar mi consumo eléctrico..." required>
+            </div>
+            <div class="form-group">
+                <label for="contact">¿Cómo prefieres que te contactemos?</label>
+                <select id="contact" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Email">Email</option>
+                    <option value="Llamada">Llamada telefónica</option>
+                </select>
+            </div>
+            <button type="submit" class="survey-btn">Enviar y recibir asesoría gratis</button>
+        </form>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="logo-footer">
+        <i class="fas fa-bolt"></i>
+        Electro<span>Sync</span>
+    </div>
+    <div class="social">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <div class="copy">
+        &copy; 2026 <span>ElectroSync</span> - Soluciones que sincronizan tu mundo.
+        <br>
+        <span style="color:#666;font-size:12px;">jhonderescalona98@gmail.com</span>
+    </div>
+</footer>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+    // ===== ANIMACIONES SCROLL =====
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.2 });
+    fadeElements.forEach(el => observer.observe(el));
+
+    // ===== ENCUESTA - FUNCIONAL =====
+    document.getElementById('surveyForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const service = document.getElementById('service').value;
+        const goal = document.getElementById('goal').value;
+        const contact = document.getElementById('contact').value;
+
+        if (!service || !goal || !contact) {
+            alert('⚠️ Por favor, completa todos los campos.');
+            return;
+        }
+
+        // Mensaje para WhatsApp
+        const message = 'Hola%20vengo%20de%20ElectroSync%0A%0A' +
+            '📌%20Servicio%20de%20interes:%20' + encodeURIComponent(service) + '%0A' +
+            '🎯%20Objetivo:%20' + encodeURIComponent(goal) + '%0A' +
+            '📞%20Contacto%20preferido:%20' + encodeURIComponent(contact) + '%0A%0A' +
+            'Espero%20su%20asesoria.%20¡Gracias!';
+
+        window.location.href = 'https://wa.me/584127458398?text=' + message;
+    });
+
+    // ===== WHATSAPP FLOTANTE - FUNCIONAL =====
+    // Ya está en el href del enlace
+
+    // ===== NAVBAR SCROLL =====
+    let lastScroll = 0;
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        if (currentScroll > 100) {
+            navbar.style.background = 'rgba(26, 26, 26, 0.98)';
+        } else {
+            navbar.style.background = 'rgba(26, 26, 26, 0.95)';
+        }
+        lastScroll = currentScroll;
+    });
+
+    console.log('⚡ ElectroSync - Soluciones que sincronizan tu mundo');
+    console.log('📧 jhonderescalona98@gmail.com');
+</script>
+</body>
+</html>
